@@ -30,6 +30,7 @@ def has_voted(voter_id: str) -> bool:
     """
     if not os.path.exists(VOTES_FILE):
         return False
+
     with open(VOTES_FILE, "r", newline="") as file:
         reader = csv.reader(file)
         for row in reader:
@@ -49,8 +50,7 @@ def record_vote(voter_id: str, candidate: str) -> None:
     with open(VOTES_FILE, "a", newline="") as file:
         writer = csv.writer(file)
         writer.writerow([voter_id, candidate])
-
-
+"chatgpt did help with getting the return 0,0,0,0 and fixed my csv setup."
 def get_results() -> tuple[int, int, int, int]:
     """
     Calculates the votes for each game and the total votes.
@@ -71,6 +71,7 @@ def get_results() -> tuple[int, int, int, int]:
         for row in reader:
             if len(row) < 2:
                 continue
+
             game = row[1]
 
             if game == "Apex":
